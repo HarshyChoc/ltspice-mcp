@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ltspice-mcp"
+version = "0.1.0"
+description = "Local MCP server for LTspice simulation, parsing, and optional macOS GUI automation."
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{ name = "Harsh Shah" }]
+dependencies = [
+  "mcp[cli]>=1.12,<2",
+  "pydantic>=2.8,<3",
+  "PyLTSpice==5.4.5",
+  "matplotlib>=3.9,<4",
+  "packaging>=24,<25",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3,<9",
+  "pytest-cov>=5,<6",
+  "ruff>=0.9,<0.10",
+]
+gui = [
+  "pyobjc-framework-ApplicationServices>=11.0",
+  "pyobjc-framework-Cocoa>=11.0",
+]
+
+[project.scripts]
+ltspice-mcp = "ltspice_mcp.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ltspice_mcp"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+addopts = "-ra"
+testpaths = ["tests"]
+markers = [
+  "integration: tests that run LTspice locally when it is installed",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

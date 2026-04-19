@@ -1,0 +1,8 @@
+* simple RC transient test
+V1 in 0 PULSE(0 5 0 1u 1u 500u 1m)
+R1 in out 1k
+C1 out 0 1u
+.tran 0 5m 0 10u
+.meas tran vmax MAX V(out)
+.meas tran vend FIND V(out) AT=5m
+.end
